@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>2BRO Stock Control</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#152238;--mut:#64718a;--line:#e3e8f0;--acc:#0b6e78;--on:#fff;--side:#10233f;--warn:#9a5b00;--bad:#b3261e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1422;--card:#141f33;--ink:#e6edf7;--mut:#97a6bd;--line:#263550;--acc:#4cc3cc;--on:#06222a;--side:#09101c;--warn:#f0b04a;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1422;--card:#141f33;--ink:#e6edf7;--mut:#97a6bd;--line:#263550;--acc:#4cc3cc;--on:#06222a;--side:#09101c;--warn:#f0b04a;--bad:#ff8a80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 'Kantumruy Pro',system-ui,sans-serif}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}aside{background:var(--side);color:#fff;padding:20px 12px}
+.in{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}h1{font-size:18px;line-height:1.4;margin:0 8px 18px}
+nav{display:grid;gap:2px}nav button{background:none;border:0;color:#c3cfe2;text-align:left;padding:9px 12px}nav button:hover{background:#ffffff14}nav button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
+main{padding:22px 26px;min-width:0}header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}header div{margin-right:auto}#pt{font-size:23px;margin:0}
+h2{font-size:16px;margin:26px 0 10px}.mut{color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,.file{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}
+.bar button[aria-pressed=true],#save,#ps,.file{background:var(--acc);border-color:var(--acc);color:var(--on)}:focus-visible,.file:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.file input{position:absolute;opacity:0;width:1px}button:disabled{opacity:.5}#q{min-width:min(280px,100%)}
+.k{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.k div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k span{color:var(--mut)}.k b{display:block;font-size:23px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{overflow:auto;max-height:70vh;background:var(--card);border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--card);color:var(--mut);font-weight:500;border-bottom-width:2px}tr:hover td{background:var(--bg)}.n{text-align:right;white-space:nowrap}
+span.bad,span.warn{display:inline-block;padding:0 9px;border-radius:20px;background:color-mix(in srgb,currentColor 12%,transparent);font-size:12px}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+.br{display:grid;grid-template-columns:110px 1fr 100px;gap:10px;margin:8px 0;align-items:center}.br>span:nth-child(2){background:var(--line);border-radius:6px;overflow:hidden}.br i{display:block;height:12px;background:var(--acc)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.form label{display:grid;color:var(--mut)}.form input,.form select{width:100%;min-width:0}
+textarea{width:100%;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:760px){.app{display:block}aside{padding:12px}.in{position:static}h1{margin-bottom:8px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap}main{padding:16px 12px}.br{grid-template-columns:80px 1fr 90px}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}main{padding-top:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav button{display:flex;gap:10px;align-items:center}nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k div,.chart,.wrap,.form{box-shadow:0 1px 3px #0b1a3314,0 6px 18px #0b1a330a}.k div{border-top:3px solid var(--acc)}.k div:has(.warn){border-top-color:var(--warn)}.k div:has(.bad){border-top-color:var(--bad)}
+.k b span{font-size:inherit;background:none;padding:0;color:inherit}.k div[data-go]{cursor:pointer}.k div[data-go]:hover{transform:translateY(-2px)}
+h2 select{font-size:14px;margin-left:6px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:0 18px}.two .br{grid-template-columns:70px 1fr 95px}
+button:not(:disabled):hover{filter:brightness(1.08)}input:focus,select:focus{border-color:var(--acc)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 50%,transparent)}
+@media(max-width:760px){header{position:static}}
+[hidden]{display:none!important}#login{max-width:360px;margin:12vh auto;padding:0 16px}#login .form{grid-template-columns:1fr}
+</style></head><body><div id="login"><div class="form"><h2>2BRO Stock Control</h2><label>Email<input id="em" type="email" autocomplete="username"></label><label>Password<input id="pw" type="password" autocomplete="current-password"></label><button id="go">Log in / ចូល</button><span id="lm"></span></div></div>
+<div class="app" id="app" hidden><aside><div class="in"><h1></h1><nav id="nav"></nav></div></aside>
+<main><header><div><h2 id="pt"></h2><span class="mut" id="src"></span></div><label class="file"><span id="load"></span><input type="file" id="f" accept=".xlsx"></label><button id="xp" hidden></button><button id="lang"></button><button id="out">Log out</button></header><div id="view"></div></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+let D={},lang='en',tab=0,month='',q='',st='',src='-';
+const L={en:{title:'2BRO Stock Control',load:'Open Excel file',other:'ខ្មែរ',src:'Data from',tabs:['Overview','Stock','Sales','Receivables','New entry','Expenses','Profit','Stock count','Products','Order','Free report','Stock in'],p:'Products',u:'Units in stock',v:'Stock value (cost)',low:'Low stock',out:'Out of stock',neg:'Negative stock',month:'Month',in:'Units in',qo:'Units out',s:'Sales',disc:'Discount',gp:'Gross profit',ex:'Expenses',net:'Net profit',brand:'Sales by brand',re:'Needs restocking',code:'Code',name:'Product',open:'Opening',stock:'Stock',min:'Min',status:'Status',val:'Value',all:'All',ok:'OK',search:'Search code, name or customer',date:'Date',cust:'Customer',inv:'Invoice',qty:'Qty',pay:'Payment',ar:'Total receivable',none:'Nothing to show',err:'Could not read that file. Choose your stock control workbook (.xlsx).',more:'Showing the first 200 rows. Search to narrow.'},
+km:{title:'ការគ្រប់គ្រងស្តុក 2BRO',load:'បើកឯកសារ Excel',other:'English',src:'ទិន្នន័យពី',tabs:['ទិដ្ឋភាពរួម','ស្តុក','ការលក់','បំណុលអតិថិជន','បញ្ចូលទិន្នន័យ','ចំណាយ','ចំណេញ','រាប់ស្តុក','ផលិតផល','បញ្ជាទិញ','របាយការណ៍ថែម','ចូលស្តុក'],p:'ផលិតផល',u:'ចំនួនក្នុងស្តុក',v:'តម្លៃស្តុក (ថ្លៃដើម)',low:'ស្តុកជិតអស់',out:'អស់ស្តុក',neg:'ស្តុកអវិជ្ជមាន',month:'ខែ',in:'ចំនួនចូល',qo:'ចំនួនចេញ',s:'ការលក់',disc:'បញ្ចុះតម្លៃ',gp:'ចំណេញដុល',ex:'ចំណាយ',net:'ចំណេញសុទ្ធ',brand:'ការលក់តាមម៉ាក',re:'ត្រូវបញ្ជាទិញបន្ថែម',code:'កូដ',name:'ផលិតផល',open:'ស្តុកដើម',stock:'ស្តុក',min:'អប្បបរមា',status:'ស្ថានភាព',val:'តម្លៃ',all:'ទាំងអស់',ok:'គ្រប់គ្រាន់',search:'ស្វែងរកកូដ ឈ្មោះ ឬអតិថិជន',date:'ថ្ងៃ',cust:'អតិថិជន',inv:'វិក័យប័ត្រ',qty:'ចំនួន',pay:'ការទូទាត់',ar:'ប្រាក់ជំពាក់សរុប',none:'មិនមានទិន្នន័យ',err:'មិនអាចអានឯកសារនេះបានទេ។ សូមជ្រើសរើសឯកសារស្តុក (.xlsx)។',more:'បង្ហាញ 200 ជួរដំបូង។ សូមស្វែងរកដើម្បីបង្រួម។'}};
+Object.assign(L.en,{sale:'Sale (stock out)',stockin:'Stock in',price:'Unit price ($)',add:'Add product',save:'Save',saved:'Saved',del:'Delete',sure:'Click again to delete',paid:'Mark paid',need:'Choose a product and enter a quantity above 0. Sales also need a price.',head:'Enter a date, and for a sale an invoice number and customer.',over:'Quantity is more than the stock on hand. Click Add product again to keep it.',nodb:'Saving is not available here. Check your login and database rules.',wait:'Connecting to the shared database…',fail:'Not saved. Check your connection, or ask the owner for edit access.',list:'Entered on the website',xl:'Copy sales into the Stock_Out sheet (select all, copy, paste at column A)'});
+Object.assign(L.km,{sale:'ការលក់ (ចេញស្តុក)',stockin:'ចូលស្តុក',price:'តម្លៃឯកតា ($)',add:'បន្ថែមផលិតផល',save:'រក្សាទុក',saved:'បានរក្សាទុក',del:'លុប',sure:'ចុចម្តងទៀតដើម្បីលុប',paid:'បានទូទាត់',need:'ជ្រើសរើសផលិតផល ហើយបញ្ចូលចំនួនលើសពី 0។ ការលក់ត្រូវមានតម្លៃផងដែរ។',head:'បញ្ចូលថ្ងៃ ហើយសម្រាប់ការលក់ ត្រូវមានលេខវិក័យប័ត្រ និងឈ្មោះអតិថិជន។',over:'ចំនួនលើសស្តុកដែលមាន។ ចុចបន្ថែមផលិតផលម្តងទៀតដើម្បីបន្ត។',nodb:'មិនអាចរក្សាទុកនៅទីនេះបានទេ។ សូមបើកទំព័រនេះលើ claude.ai ដោយចូលគណនី។',wait:'កំពុងភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យ…',fail:'មិនបានរក្សាទុក។ សូមពិនិត្យអ៊ីនធឺណិត ឬសុំសិទ្ធិកែប្រែពីម្ចាស់។',list:'បានបញ្ចូលតាមគេហទំព័រ',xl:'ចម្លងការលក់ទៅសន្លឹក Stock_Out (ជ្រើសទាំងអស់ ចម្លង ហើយបិទភ្ជាប់នៅជួរឈរ A)'});
+Object.assign(L.en,{exp:'Expense',cat:'Category',desc:'Description',amt:'Amount ($)',arn:'Receivable',year:'Year',cogs:'Cost of goods sold',margin:'Margin %',total:'Total',byp:'Profit by product',sys:'System stock',cnt:'Counted',diff:'Difference',dval:'Difference value',pbrand:'Brand',unit:'Unit',cost:'Cost price',sell:'Sell price',po:'Order quantity',pn:'Order quantities are not saved. Copy or note them before leaving the page.',pe:'Type an existing code to edit it, or a new code to add a product.',req:'Enter a code and a product name.'});
+Object.assign(L.km,{exp:'ចំណាយ',cat:'ប្រភេទ',desc:'ពិពណ៌នា',amt:'ចំនួនទឹកប្រាក់ ($)',arn:'បំណុល',year:'ឆ្នាំ',cogs:'ថ្លៃដើមទំនិញលក់',margin:'ភាគរយចំណេញ',total:'សរុប',byp:'ចំណេញតាមផលិតផល',sys:'ស្តុកក្នុងប្រព័ន្ធ',cnt:'រាប់ជាក់ស្តែង',diff:'ខុសគ្នា',dval:'តម្លៃខុសគ្នា',pbrand:'ម៉ាក',unit:'ខ្នាត',cost:'ថ្លៃដើម',sell:'តម្លៃលក់',po:'ចំនួនបញ្ជាទិញ',pn:'ចំនួនបញ្ជាទិញមិនត្រូវបានរក្សាទុកទេ។ សូមចម្លង ឬកត់ត្រាទុក។',pe:'វាយកូដដែលមានស្រាប់ដើម្បីកែ ឬកូដថ្មីដើម្បីបន្ថែម។',req:'បញ្ចូលកូដ និងឈ្មោះផលិតផល។'});
+let year='',po={};
+const hex=s=>[...s].map(x=>x.codePointAt(0).toString(36)).join('-');
+let E=[],db=null,state='wait',cart=[],kind='out',H={d:new Date().toLocaleDateString('en-CA'),inv:'',cu:'',pay:'PAID'},warned='',armed='',note='';
+const N=x=>+x||0,S=x=>String(x??''),K=x=>S(x).toLowerCase(),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const esc=x=>S(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=n=>typeof n=='number'?new Date(Math.round((n-25569)*864e5)).toISOString().slice(0,10):'';
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),usd=n=>(n<0?'-$':'$')+fmt(Math.abs(n));
+let M;
+function calc(){
+ const rows=(s,i)=>(D[s]||[]).slice(i);
+ const out=rows('Stock_Out',4).filter(r=>r[1]&&day(r[0])).map(r=>({d:day(r[0]),c:K(r[1]),q:N(r[3]),s:N(r[5]),disc:N(r[6]),cu:r[7],inv:r[8],pay:r[9],cost:N(r[12])}));
+ const inn=rows('Stock_In',4).filter(r=>r[1]).map(r=>({d:day(r[0]),c:K(r[1]),q:N(r[3])}));
+ merge(out,inn);
+ const add=(a)=>a.reduce((m,x)=>(m[x.c]=(m[x.c]||0)+x.q,m),Object.create(null));
+ const qi=add(inn),qo=add(out),adj=Object.create(null);
+ rows('Stock_Summary',4).forEach(r=>{if(r[0])adj[K(r[0])]=N(r[12])});
+ const P=new Map(rows('Products',4).filter(r=>r[0]).map(r=>[K(r[0]),r]));E.filter(e=>e.type=='prod'&&e.row?.[0]).forEach(e=>P.set(K(e.row[0]),e.del?Object.assign([...e.row],{gone:true}):e.row));
+ const prod=[...P.values()].map(r=>{const c=K(r[0]),stock=Math.round((N(r[6])+(qi[c]||0)-(qo[c]||0)-(adj[c]||0))*1000)/1000,min=N(r[9]);
+  return{c,gone:r.gone,cost:N(r[7]),sell:N(r[8]),unit:S(r[5]),cat:S(r[4]),adj:adj[c]||0,code:r[0],name:r[1],brand:r[3]||'—',open:N(r[6]),stock,min,val:stock*N(r[7]),st:stock<=0?'out':stock<=min?'low':'ok'}});
+ const ex=rows('Expenses',4).filter(r=>day(r[0])).map(r=>({d:day(r[0]),a:N(r[3]),cat:S(r[1]),desc:S(r[2])}));
+ E.filter(e=>e.type=='ex'&&/^\d{4}-\d\d-\d\d$/.test(e.d)).forEach(e=>ex.push({d:e.d,a:N(e.a),cat:S(e.cat),desc:S(e.desc)}));
+ const ar=rows('Account Receivable',5).filter(r=>N(r[9])).map(r=>({inv:r[2],what:r[3],d:day(r[4])||S(r[1]),cu:r[5],a:N(r[9])}));
+ const by=Object.fromEntries(prod.map(p=>[p.c,p]));
+ const months=[...new Set([...out,...inn].map(x=>x.d.slice(0,7)).filter(Boolean))].sort().reverse();
+ E.filter(e=>e.type=='out'&&/^Credit/.test(e.pay)).forEach(e=>{const a=out.filter(x=>x.web==e.id);if(a.length)ar.push({inv:e.inv,what:a.map(x=>by[x.c]?.name||x.c).join(', '),d:a[0].d,cu:e.cu,a:sum(a,x=>x.s-x.disc)})});
+ E.filter(e=>e.type=='ar'&&/^Credit/.test(e.pay)).forEach(e=>ar.push({inv:e.inv,what:e.what,d:e.d,cu:e.cu,a:N(e.a)}));
+ const cats=[...new Set([...rows('Expenses',4).map(r=>S(r[7])),...ex.map(x=>x.cat)].filter(Boolean))];
+ const years=[...new Set([...months,...ex.map(x=>x.d)].map(m=>m.slice(0,4)))].sort().reverse();if(!years.includes(year))year=years[0]||'';
+ M={out,inn,prod:prod.filter(p=>!p.gone),ex,ar,by,months,cats,years};if(!months.includes(month))month=months[0]||'';
+}
+function merge(out,inn){
+ const used=new Set();
+ E.forEach(e=>{if(!/^\d{4}-\d\d-\d\d$/.test(e.d))return;(e.lines||[]).forEach(l=>{const sale=e.type=='out',a=sale?out:inn;
+  const i=a.findIndex((x,i)=>sale&&!x.web&&!used.has(i)&&x.d==e.d&&x.c==l.c&&x.q==N(l.q)&&S(x.inv)==S(e.inv)&&Math.abs(x.s-N(l.q)*N(l.p))<0.01);
+  if(i>=0){used.add(i);return}
+  a.push({d:e.d,c:S(l.c),q:N(l.q),s:N(l.q)*N(l.p),disc:N(l.disc),cu:e.cu,inv:e.inv,pay:e.pay,cost:N(l.q)*N(l.cost),web:e.id})})});
+}
+const field=(id,label,attr='')=>`<label>${label}<input id="${id}" ${attr}></label>`;
+function form(){
+ const t=L[lang],sale=kind=='out';
+ const tabs=`<div class="bar">${[['out',t.sale],['free',lang=='km'?'ថែមជូនឥតគិតថ្លៃ':'Free stock'],['in',t.stockin],['ex',t.exp],['ar',t.arn]].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==kind}">${n}</button>`).join('')}</div><br>`;
+ const foot=`<p class="bar"><button id="save">${t.save}</button><span id="msg"></span></p>`;
+ if(kind=='ex')return tabs+`<div class="form">${field('d',t.date,`type="date" value="${H.d}"`)}<label>${t.cat}<select id="cat">${M.cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>${field('desc',t.desc)}${field('a',t.amt,'type="number" min="0" step="any"')}</div>`+foot;
+ if(kind=='ar')return tabs+`<div class="form">${field('d',t.date,`type="date" value="${H.d}"`)}${field('inv',t.inv)}${field('cu',t.cust)}${field('what',t.name)}${field('a',t.amt,'type="number" min="0" step="any"')}</div>`+foot;
+ return tabs+`
+ <div class="form">${field('d',t.date,`type="date" value="${H.d}"`)}${field('inv',t.inv,`value="${esc(H.inv)}"`)}${sale?field('cu',t.cust,`value="${esc(H.cu)}"`)+`<label>${t.pay}<select id="pay">${['PAID','Credit7Day','Credit10Day'].map(v=>`<option ${v==H.pay?'selected':''}>${v}</option>`).join('')}</select></label>`:kind=='free'?field('cu',t.cust,`value="${esc(H.cu)}"`):''}</div>
+ <div class="form"><label>${t.name}<select id="c"><option value=""></option>${M.prod.map(p=>`<option value="${esc(p.c)}">${esc(p.code)} | ${esc(p.name)} (${fmt(p.stock)})</option>`).join('')}</select></label>${field('lq',t.qty,'type="number" min="0" step="any"')}${sale?field('lp',t.price,'type="number" min="0" step="any"')+field('ld',t.disc+' ($)','type="number" min="0" step="any"'):''}</div>
+ <button id="add">${t.add}</button><div id="cart"></div>`+foot;
+}
+function cartDraw(){
+ const t=L[lang];
+ if($('#cart'))$('#cart').innerHTML=cart.length?table([[t.name],[t.qty,'n'],[t.s,'n'],[''],],cart.map((l,i)=>[esc(M.by[l.c]?.name||l.c),fmt(l.q),kind=='out'?usd(l.q*l.p-l.disc):'',`<button data-rm="${i}">${t.del}</button>`])):'';
+ $('#save').disabled=state!='ok'||((kind=='out'||kind=='in'||kind=='free')&&!cart.length);
+ $('#msg').textContent=note?t[note]:state=='ok'?'':t[state];
+}
+function history(){
+ const t=L[lang],list=E.filter(e=>e.type!='count').sort((a,b)=>S(b.d).localeCompare(S(a.d)));
+ const tsv=list.filter(e=>e.type=='out').flatMap(e=>(e.lines||[]).map(l=>[e.d,M.by[l.c]?.code??l.c,M.by[l.c]?.name??'',l.q,l.p,l.q*l.p,l.disc,e.cu,e.inv,e.pay].map(v=>S(v).replace(/[\t\n\r]/g,' ').replace(/^[=+@]/,"'$&")).join('\t'))).join('\n');
+ return `<h2>${t.list}</h2>`+table([[t.date],[t.inv],[t.cust],[t.name],['']],list.map(e=>[esc(e.d),esc(e.inv),esc(e.pay=='FREE'?`FREE: ${e.cu}`:{in:t.stockin,ex:t.exp,prod:t.name}[e.type]||e.cu),e.lines?e.lines.map(l=>`${esc(M.by[l.c]?.name||l.c)} × ${fmt(N(l.q))}`).join('<br>'):esc(e.row?`${e.del?'✕ '+t.del+': ':''}${e.row[0]} ${e.row[1]}`:`${e.cat||''} ${e.desc||e.what||''} ${usd(N(e.a))}`),`${/^Credit/.test(e.pay)?`<button data-paid="${esc(e.id)}">${t.paid}</button> `:''}<button data-del="${esc(e.id)}">${armed==e.id?t.sure:t.del}</button>`]))+(tsv?`<p>${t.xl}</p><textarea rows="5" readonly>${esc(tsv)}</textarea>`:'');
+}
+function addLine(){
+ const c=$('#c').value,q=N($('#lq').value),p=N($('#lp')?.value),disc=N($('#ld')?.value),item=M.by[c];
+ if(!item||!(q>0)||(kind=='out'&&(!(p>0)||disc<0))){note='need';return cartDraw()}
+ const key=c+q,held=sum(cart.filter(l=>l.c==c),l=>l.q);
+ if(kind!='in'&&q+held>item.stock&&warned!=key){warned=key;note='over';return cartDraw()}
+ cart.push({c,q,p,disc,cost:item.cost});warned=note='';
+ for(const i of ['c','lq','lp','ld'])if($('#'+i))$('#'+i).value='';cartDraw();
+}
+async function put(id,data){try{await db.collection('entries').doc(id).set(data);return true}catch(x){return false}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function save(){
+ if(kind=='ex'||kind=='ar'){const v=i=>S($('#'+i)?.value).trim(),a=N(v('a'));
+  if(!H.d||!(a>0)||(kind=='ar'&&!v('cu'))){note='head';return cartDraw()}
+  $('#save').disabled=true;
+  const ok=await put(uid(),kind=='ex'?{type:'ex',d:H.d,cat:v('cat'),desc:v('desc'),a}:{type:'ar',d:H.d,inv:v('inv'),cu:v('cu'),what:v('what'),a,pay:'Credit7Day'});
+  if(ok){H.inv=H.cu='';note='saved';draw()}else{note='fail';cartDraw()}return}
+ if(!H.d||(kind=='out'&&(!H.inv.trim()||!H.cu.trim()))||(kind=='free'&&!H.cu.trim())){note='head';return cartDraw()}
+ $('#save').disabled=true;
+ try{await db.collection('entries').doc(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).set({type:kind=='free'?'out':kind,d:H.d,inv:H.inv.trim(),cu:kind=='in'?'':H.cu.trim(),pay:kind=='free'?'FREE':kind=='out'?H.pay:'',lines:cart});
+  cart=[];H.inv=H.cu='';note='saved';calc();draw()}catch(x){note='fail';cartDraw()}
+}
+const PF=[['code',0],['name',1],['pbrand',3],['cat',4],['unit',5],['open',6],['cost',7],['sell',8],['min',9]];
+const prodForm=()=>{const t=L[lang];return `<p class="mut">${t.pe}</p><datalist id="codes">${M.prod.map(p=>`<option value="${esc(p.code)}">`).join('')}</datalist><div class="form">${PF.map(([k,i])=>field('pf'+i,t[k],i==0?'list="codes"':i>5?'type="number" min="0" step="any"':'')).join('')}</div><p class="bar"><button id="ps" ${state=='ok'?'':'disabled'}>${t.save}</button><span id="pm">${state=='ok'?'':t[state]}</span></p><p><input id="q" placeholder="${t.search}" value="${esc(q)}"></p>`};
+function prefill(v){const x=M.by[K(v)];if(!x)return;[x.code,x.name,x.brand,x.cat,x.unit,x.open,x.cost,x.sell,x.min].forEach((y,n)=>{if(n)$('#pf'+PF[n][1]).value=y})}
+async function saveProd(){
+ const v=i=>$('#pf'+i).value.trim(),c=K(v(0)),old=M.by[K($('#pf0').value)]||M.by[c];
+ if(!c||!v(1)){$('#pm').textContent=L[lang].req;return}
+ const row=[old?old.code:v(0),v(1),null,v(3),v(4),v(5),N(v(6)),N(v(7)),N(v(8)),N(v(9))];
+ const ok=await put('p_'+hex(K(row[0])),{type:'prod',d:H.d,row});$('#pm').textContent=L[lang][ok?'saved':'fail'];
+}
+function counted(){
+ const col=11+Number(month.slice(5))-1,m={};
+ D.Monthly_Stock_Count?.slice(7).forEach(r=>{if(r[0]&&String(D.Monthly_Stock_Count[3]?.[1])==month.slice(0,4)&&typeof r[col]=='number')m[K(r[0])]=r[col]});
+ E.filter(e=>e.type=='count'&&e.d==month).forEach(e=>m[e.c]=e.q);return m;
+}
+function extra(t,o){
+ if(tab==11){const km=lang=='km',all=M.inn.filter(x=>hit(x.c,M.by[x.c]?.name,x.inv,x.d)),mo=all.filter(x=>x.d.startsWith(month)),q=a=>sum(a,x=>x.q);
+  const L1=km?'ខែនេះ':'This month',L2=km?'គ្រប់ពេល':'All time';
+  const list=a=>table([[t.date],[t.code],[t.name],[t.inv],[t.qty,'n']],[...a].sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[esc(x.d),esc(M.by[x.c]?.code??x.c),esc(M.by[x.c]?.name||x.c),esc(x.inv),fmt(x.q)]));
+  return `<p>${picker()}</p>`+kpi([[`${L1}: ${t.qty}`,fmt(q(mo))],[`${L2}: ${t.qty}`,fmt(q(all))]])+`<h2>${L1}</h2>`+list(mo)+`<h2>${L2}</h2>`+list(all)}
+ if(tab==10){const km=lang=='km',all=M.out.filter(x=>(x.pay=='FREE'||(!x.s&&x.q>0))&&hit(x.c,M.by[x.c]?.name,x.cu)),mo=all.filter(x=>x.d.startsWith(month)),q=a=>sum(a,x=>x.q),c=a=>sum(a,x=>x.cost),nm=x=>esc(M.by[x]?.name||x);
+  const L1=km?'ខែនេះ':'This month',L2=km?'គ្រប់ពេល':'All time';
+  return `<p>${picker()}</p>`+kpi([[`${L1}: ${t.qty}`,fmt(q(mo))],[`${L1}: ${t.cost}`,usd(c(mo))],[`${L2}: ${t.qty}`,fmt(q(all))],[`${L2}: ${t.cost}`,usd(c(all))]])+'<br>'
+  +table([[t.name],[L1,'n'],[t.cost,'n'],[L2,'n'],[t.cost,'n']],[...new Set(all.map(x=>x.c))].map(k=>({k,a:all.filter(x=>x.c==k),m:mo.filter(x=>x.c==k)})).sort((a,b)=>q(b.a)-q(a.a)).map(r=>[nm(r.k),fmt(q(r.m)),usd(c(r.m)),fmt(q(r.a)),usd(c(r.a))]))
+  +`<h2>${L1}</h2>`+table([[t.date],[t.cust],[t.inv],[t.name],[t.qty,'n']],[...mo].sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[esc(x.d),esc(x.cu),esc(x.inv),nm(x.c),fmt(x.q)]))}
+ if(tab==5){const r=M.ex.filter(x=>x.d.startsWith(month)&&hit(x.cat,x.desc)).sort((a,b)=>b.d.localeCompare(a.d));
+  return `<p>${picker()}</p>`+kpi([[t.ex,usd(sum(r,x=>x.a))]])+'<br>'+table([[t.date],[t.cat],[t.desc],[t.amt,'n']],r.map(x=>[esc(x.d),esc(x.cat),esc(x.desc),usd(x.a)]))}
+ if(tab==6){const ms=[...Array(12)].map((_,i)=>year+'-'+String(i+1).padStart(2,'0'));
+  const out=M.out.filter(x=>x.d.startsWith(year)),ex=M.ex.filter(x=>x.d.startsWith(year)),by=(a,f)=>ms.map(m=>sum(a.filter(x=>x.d.startsWith(m)),f));
+  const s=by(out,x=>x.s),c=by(out,x=>x.cost),g=s.map((v,i)=>v-c[i]),te=by(ex,x=>x.a),net=g.map((v,i)=>v-te[i]);
+  const line=(n,a)=>[n,...a.map(usd),usd(sum(a,x=>x))],pct=(n,a)=>[n,...a.map((v,i)=>s[i]?(v/s[i]*100).toFixed(1)+'%':''),sum(s,x=>x)?(sum(a,x=>x)/sum(s,x=>x)*100).toFixed(1)+'%':''];
+  const pp=M.prod.map(p=>{const a=out.filter(x=>x.c==p.c);return{p,q:sum(a,x=>x.q),s:sum(a,x=>x.s),c:sum(a,x=>x.cost)}}).filter(x=>x.q&&hit(x.p.code,x.p.name,x.p.brand)).sort((a,b)=>(b.s-b.c)-(a.s-a.c));
+  return `<p><label>${t.year} <select id="y">${M.years.map(y=>`<option ${y==year?'selected':''}>${esc(y)}</option>`).join('')}</select></label></p>`
+  +table([[''],...ms.map(m=>[m.slice(5),'n']),[t.total,'n']],[line(t.s,s),line(t.cogs,c),line(t.gp,g),pct(t.margin,g),...M.cats.map(k=>line(esc(k),by(ex.filter(x=>x.cat==k),x=>x.a))),line(t.ex,te),line(t.net,net),pct(t.margin,net)])
+  +`<h2>${t.byp}</h2>`+table([[t.name],[t.qty,'n'],[t.s,'n'],[t.cogs,'n'],[t.gp,'n'],[t.margin,'n']],pp.map(x=>[esc(x.p.name),fmt(x.q),usd(x.s),usd(x.c),usd(x.s-x.c),x.s?((x.s-x.c)/x.s*100).toFixed(1)+'%':'']))}
+ if(tab==7){const have=counted(),end=month+'-31',upto=(a,c)=>sum(a.filter(x=>x.c==c&&x.d<=end),x=>x.q);
+  return `<p>${picker()}</p>`+table([[t.name],[t.sys,'n'],[t.cnt,'n'],[t.diff,'n'],[t.dval,'n']],M.prod.filter(p=>hit(p.code,p.name,p.brand)).map(p=>{const sys=p.open+upto(M.inn,p.c)-upto(M.out,p.c)-p.adj,n=have[p.c],df=n==null?null:Math.round((n-sys)*1000)/1000;
+   return[esc(p.name),fmt(sys),`<input type="number" step="any" style="width:90px" data-cnt="${esc(p.c)}" value="${n??''}" ${state=='ok'?'':'disabled'}>`,df==null?'':`<span class="${df<0?'bad':df>0?'warn':''}">${fmt(df)}</span>`,df==null?'':usd(df*p.cost)]}))}
+ const r=M.prod.filter(p=>hit(p.code,p.name,p.brand));
+ return `<p class="mut">${t.pn}</p>`+kpi([[t.total,`<span id="pot">${usd(poTotal())}</span>`]])+'<br>'+table([[t.name],[t.sell,'n'],[t.po,'n']],r.map(p=>[esc(p.name),usd(p.sell),`<input type="number" min="0" style="width:90px" data-po="${esc(p.c)}" value="${po[p.c]??''}">`]));
+}
+const poTotal=()=>sum(M.prod,p=>N(po[p.c])*p.sell);
+function wire(){
+ const v=$('#view');
+ v.oninput=e=>{const i=e.target.id;if(tab==4&&i in H){H[i]=e.target.value;note=''}
+  if(tab==8&&i=='pf0')prefill(e.target.value);const c=e.target.dataset.po;if(c!=null){po[c]=e.target.value;$('#pot').textContent=usd(poTotal())}};
+ v.onchange=async e=>{const c=e.target.dataset.cnt;if(c==null)return;const x=e.target.value,id='cnt_'+month+'_'+hex(c);
+  const ok=await put(id,{type:'count',d:month,c,q:x===''?null:N(x)});e.target.style.borderColor=ok?'var(--acc)':'var(--bad)'};
+ v.onclick=async e=>{const b=e.target.closest('button');if(b?.id=='ps')return saveProd();if(b?.dataset.pd!=null){const c=b.dataset.pd,x=M.by[c];if(!x)return;if(armed!='pd'+c){armed='pd'+c;return fill()}armed='';const ok=await put('p_'+hex(c),{type:'prod',d:H.d,del:true,row:[x.code,x.name,null,x.brand,x.cat,x.unit,x.open,x.cost,x.sell,x.min]});if(!ok)$('#pm').textContent=L[lang].fail;return}if(b?.dataset.ed!=null){const x=M.by[b.dataset.ed];if(!x)return;$('#pf0').value=x.code;prefill(x.c);$('#pm').textContent=state=='ok'?'':L[lang][state];$('#pf1').focus({preventScroll:true});$('header').scrollIntoView();return}if(!b||tab!=4)return;const a=b.dataset;
+  if(a.k){kind=a.k;cart=[];note='';draw()}else if(b.id=='add')addLine();else if(b.id=='save')save();
+  else if(a.rm){cart.splice(+a.rm,1);cartDraw()}
+  else if(a.paid||a.del){if(a.del&&armed!=a.del){armed=a.del;return fill()}
+   try{const r=db.collection('entries').doc(a.paid||a.del);a.paid?await r.update({pay:'PAID'}):await r.delete()}catch(x){note='fail';cartDraw()}armed=''}};
+}
+function connect(){
+ db={collection:c=>({doc:id=>{const r=rt.ref(c+'/'+id);return{set:v=>r.set(v),update:v=>r.update(v),delete:()=>r.remove()}}})};
+ const bad=()=>{state='nodb';draw()};
+ rt.ref('base').on('value',s=>{const v=s.val()||{};D={};for(const k in v)if(k!='name')D[k]=JSON.parse(v[k]);src=v.name||'-';month='';calc();draw()},bad);
+ rt.ref('entries').on('value',s=>{state='ok';E=Object.entries(s.val()||{}).map(([id,d])=>({...d,id}));refresh()},bad);
+}
+function refresh(){calc();if(tab==4||tab==8){fill();if(tab==4)cartDraw();else{$('#ps').disabled=state!='ok';$('#pm').textContent=state=='ok'?'':L[lang][state]}}else{const a=document.activeElement;if(a?.id=='q')fill();else if(a?.tagName!='INPUT')draw()}}
+const table=(h,r)=>r.length?`<div class="wrap"><table><tr>${h.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map((v,i)=>`<td class="${h[i][1]||''}">${v}</td>`).join('')}</tr>`).join('')}</table></div>`:`<p class="mut">${L[lang].none}</p>`;
+const kpi=a=>`<div class="k">${a.map(([l,v,c,go])=>`<div ${go?`data-go="${go}" role="button" tabindex="0"`:''}><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('')}</div>`;
+const badge=(s,n)=>`<span class="${n<0||s=='out'?'bad':s=='low'?'warn':''}">${L[lang][s]}</span>`;
+const hit=(...a)=>K(a.join(' ')).includes(K(q));
+const picker=()=>`<label>${L[lang].month} <select id="m">${M.months.map(m=>`<option ${m==month?'selected':''}>${m}</option>`).join('')}</select></label>`;
+function body(){
+ const t=L[lang],o=M.out.filter(x=>x.d.startsWith(month)),p=M.prod;
+ if(tab==4)return history();
+ if(tab==8)return table([[t.code],[t.name],[t.pbrand],[t.unit],[t.cost,'n'],[t.sell,'n'],[t.min,'n'],['']],p.filter(x=>hit(x.code,x.name,x.brand)).map(x=>[esc(x.code),esc(x.name),esc(x.brand),esc(x.unit),usd(x.cost),usd(x.sell),x.min,`<button data-ed="${esc(x.c)}">${lang=='km'?'កែប្រែ':'Edit'}</button> <button data-pd="${esc(x.c)}" ${state=='ok'?'':'disabled'}>${armed=='pd'+x.c?t.sure:t.del}</button>`]));
+ if(tab>4)return extra(t,o);
+ if(tab==0){
+  const s=sum(o,x=>x.s),gp=s-sum(o,x=>x.cost),e=sum(M.ex.filter(x=>x.d.startsWith(month)),x=>x.a);
+  const br={};o.forEach(x=>{const b=M.by[x.c]?.brand||'—';br[b]=(br[b]||0)+x.s});
+  const list=Object.entries(br).sort((a,b)=>b[1]-a[1]),max=list[0]?.[1]||1;
+  return kpi([[t.p,p.length],[t.u,fmt(sum(p,x=>x.stock))],[t.v,usd(sum(p,x=>x.val))],[t.low,p.filter(x=>x.st=='low').length,'warn','low'],[t.out,p.filter(x=>x.st=='out').length,'bad','out'],[t.neg,p.filter(x=>x.stock<0).length,'bad']])
+  +`<h2>${picker()}</h2>`+kpi([[t.in,fmt(sum(M.inn.filter(x=>x.d.startsWith(month)),x=>x.q))],[t.qo,fmt(sum(o,x=>x.q))],[t.s,usd(s)],[t.disc,usd(sum(o,x=>x.disc))],[lang=='km'?'ថ្លៃដើមទំនិញថែមជូន':'Free goods (cost)',usd(sum(o.filter(x=>x.pay=='FREE'),x=>x.cost))],[t.gp,usd(gp)],[t.ex,usd(e)],[t.net,usd(gp-e),gp<e?'bad':'']])
+  +`<div class="two"><section><h2>${t.brand}</h2><div class="chart">${list.map(([b,v])=>`<div class="br"><span>${esc(b)}</span><span><i style="width:${Math.max(0,v/max*100)}%"></i></span><span class="n">${usd(v)}</span></div>`).join('')||t.none}</div></section><section>${(()=>{const sv={};p.forEach(x=>{sv[x.brand]=(sv[x.brand]||0)+x.val});const a=Object.entries(sv).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=Math.max(a[0]?.[1]||1,1);return `<h2>${lang=='km'?'តម្លៃស្តុកតាមម៉ាក':'Stock value by brand'} (${t.total}: ${usd(sum(a,x=>x[1]))})</h2><div class="chart">${a.map(([b,v])=>`<div class="br"><span>${esc(b)}</span><span><i style="width:${Math.max(0,v/mx*100)}%"></i></span><span class="n">${usd(v)}</span></div>`).join('')||t.none}</div>`})()}</section></div><h2>${t.re}</h2>`
+  +table([[t.code],[t.name],[t.stock,'n'],[t.min,'n'],[t.status]],p.filter(x=>x.st!='ok').sort((a,b)=>a.stock-b.stock).map(x=>[esc(x.code),esc(x.name),fmt(x.stock),x.min,badge(x.st,x.stock)]));
+ }
+ if(tab==1)return table([[t.code],[t.name],[t.open,'n'],[t.stock,'n'],[t.min,'n'],[t.val,'n'],[t.status]],p.filter(x=>(!st||x.st==st)&&hit(x.code,x.name,x.brand)).map(x=>[esc(x.code),esc(x.name),fmt(x.open),fmt(x.stock),x.min,usd(x.val),badge(x.st,x.stock)]));
+ if(tab==2){const r=o.filter(x=>hit(x.c,M.by[x.c]?.name,x.cu,x.inv)).reverse();
+  return kpi([[t.s,usd(sum(r,x=>x.s))],[t.qty,fmt(sum(r,x=>x.q))],[t.disc,usd(sum(r,x=>x.disc))]])+(r.length>200?`<p class="mut">${t.more}</p>`:'<br>')
+  +table([[t.date],[t.inv],[t.cust],[t.name],[t.qty,'n'],[t.s,'n'],[t.pay]],r.slice(0,200).map(x=>[esc(x.d),esc(x.inv),esc(x.cu),esc(M.by[x.c]?.name||x.c),fmt(x.q),usd(x.s),esc(x.pay)]));}
+ const r=M.ar.filter(x=>hit(x.cu,x.inv,x.what));
+ return kpi([[t.ar,usd(sum(r,x=>x.a))]])+'<br>'+table([[t.date],[t.inv],[t.cust],[t.name],[t.ar,'n']],r.map(x=>[esc(x.d),esc(x.inv),esc(x.cu),esc(x.what),usd(x.a)]));
+}
+const ICON=['M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z','M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8','M4 20V10M10 20V4M16 20v-7M22 20H2','M3 6h18v13H3zM3 10h18M7 15h4','M12 5v14M5 12h14','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6','M3 17l6-6 4 4 8-8M15 7h6v6','M9 4h6v3H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6','M3 3h9l9 9-9 9-9-9zM8 8h.01','M3 4h3l3 12h10l2-8H7M10 20h.01M18 20h.01','M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C8 9 6 3 9 3s3 6 3 6 0-6 3-6 1 6-3 6','M12 3v12M7 10l5 5 5-5M4 16v5h16v-5'];
+const $=s=>document.querySelector(s);
+function draw(){
+ const t=L[lang];document.documentElement.lang=lang;
+ $('h1').textContent=t.title;$('#pt').textContent=t.tabs[tab];$('#load').textContent=t.load;$('#lang').textContent=t.other;$('#xp').textContent=lang=='km'?'នាំចេញជា Excel':'Export to Excel';$('#src').textContent=t.src+' '+src;
+ $('#nav').innerHTML=[0,4,1,11,2,10,3,5,6,7,8,9].map(i=>`<button data-i="${i}" aria-pressed="${i==tab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[i]}"/></svg>${t.tabs[i]}</button>`).join('');
+ $('#view').innerHTML=(tab==4?form():tab==8?prodForm():tab>0?`<div class="bar"><input id="q" placeholder="${t.search}" value="${esc(q)}">${tab==1?`<select id="st">${['','low','out','ok'].map(v=>`<option value="${v}" ${v==st?'selected':''}>${t[v||'all']}</option>`).join('')}</select>`:''}${tab==2?picker():''}</div><br>`:'')+'<div id="b"></div>';
+ fill();if(tab==4)cartDraw();
+}
+function fill(){$('#b').innerHTML=body();const m=$('#m');if(m)m.onchange=()=>{month=m.value;draw()};const y=$('#y');if(y)y.onchange=()=>{year=y.value;fill()};const s=$('#st');if(s)s.onchange=()=>{st=s.value;fill()};const i=$('#q');if(i)i.oninput=()=>{q=i.value;fill()}}
+$('#nav').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i!=null){tab=+i;q='';draw()}};
+$('#lang').onclick=()=>{lang=lang=='en'?'km':'en';draw()};
+$('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const w=XLSX.read(await f.arrayBuffer()),n={};
+ for(const s of ['Products','Stock_In','Stock_Out','Stock_Summary','Expenses','Account Receivable','Monthly_Stock_Count']){const h=w.Sheets[s];if(!h){if(['Products','Stock_Out','Stock_In'].includes(s))throw 0;continue}
+  const r=XLSX.utils.decode_range(h['!ref']);r.s={r:0,c:0};n[s]=XLSX.utils.sheet_to_json(h,{header:1,range:r,defval:null,blankrows:true})}
+ if(!confirm('Replace the Excel data in the database with '+f.name+'?'))throw 1;
+ const u={name:f.name};for(const k in n)u[k]=JSON.stringify(n[k]);await rt.ref('base').set(u)}catch(x){if(x!==1)alertBox()}e.target.value=''};
+const alertBox=()=>{$('#src').innerHTML=`<span class="bad">${L[lang].err}</span>`};
+const go=e=>{const k=e.target.closest('[data-go]');if(!k||(e.type=='keydown'&&e.key!='Enter'))return;tab=1;st=k.dataset.go;q='';draw();scrollTo(0,0)};$('#view').addEventListener('click',go);$('#view').addEventListener('keydown',go);
+function sheets(){
+ const nm=c=>M.by[c]?.name||c,cd=c=>M.by[c]?.code??c;
+ const months=[...new Set([...M.months,...M.ex.map(x=>x.d.slice(0,7))])].sort();
+ return{
+  Stock:[['Code','Product','Brand','Unit','Opening','Stock','Min','Cost price','Sell price','Stock value','Status'],...M.prod.map(p=>[p.code,p.name,p.brand,p.unit,p.open,p.stock,p.min,p.cost,p.sell,p.val,p.st])],
+  Sales:[['Date','Invoice','Customer','Code','Product','Qty','Total sales','Discount','Payment','Total cost'],...M.out.map(x=>[x.d,x.inv,x.cu,cd(x.c),nm(x.c),x.q,x.s,x.disc,x.pay,x.cost])],
+  Stock_In:[['Date','Code','Product','Qty'],...M.inn.map(x=>[x.d,cd(x.c),nm(x.c),x.q])],
+  Free_Stock:[['Date','Invoice','Customer','Code','Product','Qty','Cost value'],...M.out.filter(x=>x.pay=='FREE'||(!x.s&&x.q>0)).map(x=>[x.d,x.inv,x.cu,cd(x.c),nm(x.c),x.q,x.cost])],
+  Expenses:[['Date','Category','Description','Amount'],...M.ex.map(x=>[x.d,x.cat,x.desc,x.a])],
+  Receivables:[['Date','Invoice','Customer','Product','Amount'],...M.ar.map(x=>[x.d,x.inv,x.cu,x.what,x.a])],
+  Profit:[['Month','Sales','Cost of goods','Gross profit','Expenses','Net profit'],...months.map(m=>{const o=M.out.filter(x=>x.d.startsWith(m)),s=sum(o,x=>x.s),c=sum(o,x=>x.cost),e=sum(M.ex.filter(x=>x.d.startsWith(m)),x=>x.a);return[m,s,c,s-c,e,s-c-e]})]
+ };
+}
+function exportSetup(){
+ $('#xp').hidden=false;
+ $('#xp').onclick=()=>{const w=XLSX.utils.book_new();
+  for(const[n,a]of Object.entries(sheets())){const s=XLSX.utils.aoa_to_sheet(a);s['!cols']=a[0].map(h=>({wch:/Product|Customer|Desc/.test(h)?34:14}));XLSX.utils.book_append_sheet(w,s,n)}
+  XLSX.writeFile(w,'2BRO_Stock_'+new Date().toLocaleDateString('en-CA')+'.xlsx')};
+}
+firebase.initializeApp({apiKey:"AIzaSyD7W6PUUDshoaTQQG-YmMpmVAsOM4HZDT0",authDomain:"stock-control-45dbb.firebaseapp.com",databaseURL:"https://stock-control-45dbb-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"stock-control-45dbb",appId:"1:1043398746092:web:1331ba8ee8446a14236ac9"});
+const auth=firebase.auth(),rt=firebase.database();let signed=false;
+const say=m=>{$('#lm').textContent=m};
+$('#go').onclick=()=>auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value).catch(()=>say('Wrong email or password. / អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ'));
+$('#pw').onkeydown=e=>{if(e.key=='Enter')$('#go').click()};
+$('#out').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(async u=>{
+ if(!u){if(signed)location.reload();return}
+ const role=(await rt.ref('users/'+u.uid).get().catch(()=>null))?.val();
+ if(role!='admin'&&role!='staff'){say('This account has no access yet. User UID: '+u.uid);return}
+ signed=true;$('#login').hidden=true;$('#app').hidden=false;$('.file').hidden=role!='admin';
+ connect();exportSetup();
+});
+wire();calc();draw();
+</script></body></html>
