@@ -42,8 +42,8 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 50%,transpare
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 let D={},lang='en',tab=0,month='',q='',st='',src='-';
-const L={en:{title:'2BRO Stock Control',load:'Open Excel file',other:'ខ្មែរ',src:'Data from',tabs:['Overview','Stock','Sales','Receivables','New entry','Expenses','Profit','Stock count','Products','Order','Free report','Stock in'],p:'Products',u:'Units in stock',v:'Stock value (cost)',low:'Low stock',out:'Out of stock',neg:'Negative stock',month:'Month',in:'Units in',qo:'Units out',s:'Sales',disc:'Discount',gp:'Gross profit',ex:'Expenses',net:'Net profit',brand:'Sales by brand',re:'Needs restocking',code:'Code',name:'Product',open:'Opening',stock:'Stock',min:'Min',status:'Status',val:'Value',all:'All',ok:'OK',search:'Search code, name or customer',date:'Date',cust:'Customer',inv:'Invoice',qty:'Qty',pay:'Payment',ar:'Total receivable',none:'Nothing to show',err:'Could not read that file. Choose your stock control workbook (.xlsx).',more:'Showing the first 200 rows. Search to narrow.'},
-km:{title:'ការគ្រប់គ្រងស្តុក 2BRO',load:'បើកឯកសារ Excel',other:'English',src:'ទិន្នន័យពី',tabs:['ទិដ្ឋភាពរួម','ស្តុក','ការលក់','បំណុលអតិថិជន','បញ្ចូលទិន្នន័យ','ចំណាយ','ចំណេញ','រាប់ស្តុក','ផលិតផល','បញ្ជាទិញ','របាយការណ៍ថែម','ចូលស្តុក'],p:'ផលិតផល',u:'ចំនួនក្នុងស្តុក',v:'តម្លៃស្តុក (ថ្លៃដើម)',low:'ស្តុកជិតអស់',out:'អស់ស្តុក',neg:'ស្តុកអវិជ្ជមាន',month:'ខែ',in:'ចំនួនចូល',qo:'ចំនួនចេញ',s:'ការលក់',disc:'បញ្ចុះតម្លៃ',gp:'ចំណេញដុល',ex:'ចំណាយ',net:'ចំណេញសុទ្ធ',brand:'ការលក់តាមម៉ាក',re:'ត្រូវបញ្ជាទិញបន្ថែម',code:'កូដ',name:'ផលិតផល',open:'ស្តុកដើម',stock:'ស្តុក',min:'អប្បបរមា',status:'ស្ថានភាព',val:'តម្លៃ',all:'ទាំងអស់',ok:'គ្រប់គ្រាន់',search:'ស្វែងរកកូដ ឈ្មោះ ឬអតិថិជន',date:'ថ្ងៃ',cust:'អតិថិជន',inv:'វិក័យប័ត្រ',qty:'ចំនួន',pay:'ការទូទាត់',ar:'ប្រាក់ជំពាក់សរុប',none:'មិនមានទិន្នន័យ',err:'មិនអាចអានឯកសារនេះបានទេ។ សូមជ្រើសរើសឯកសារស្តុក (.xlsx)។',more:'បង្ហាញ 200 ជួរដំបូង។ សូមស្វែងរកដើម្បីបង្រួម។'}};
+const L={en:{title:'2BRO Stock Control',load:'Open Excel file',other:'ខ្មែរ',src:'Data from',tabs:['Overview','Stock','Sales','Receivables','New entry','Expenses','Profit','Stock count','Products','Order','Free report','Stock in','Supplier payable'],p:'Products',u:'Units in stock',v:'Stock value (cost)',low:'Low stock',out:'Out of stock',neg:'Negative stock',month:'Month',in:'Units in',qo:'Units out',s:'Sales',disc:'Discount',gp:'Gross profit',ex:'Expenses',net:'Net profit',brand:'Sales by brand',re:'Needs restocking',code:'Code',name:'Product',open:'Opening',stock:'Stock',min:'Min',status:'Status',val:'Value',all:'All',ok:'OK',search:'Search code, name or customer',date:'Date',cust:'Customer',inv:'Invoice',qty:'Qty',pay:'Payment',ar:'Total receivable',none:'Nothing to show',err:'Could not read that file. Choose your stock control workbook (.xlsx).',more:'Showing the first 200 rows. Search to narrow.'},
+km:{title:'ការគ្រប់គ្រងស្តុក 2BRO',load:'បើកឯកសារ Excel',other:'English',src:'ទិន្នន័យពី',tabs:['ទិដ្ឋភាពរួម','ស្តុក','ការលក់','បំណុលអតិថិជន','បញ្ចូលទិន្នន័យ','ចំណាយ','ចំណេញ','រាប់ស្តុក','ផលិតផល','បញ្ជាទិញ','របាយការណ៍ថែម','ចូលស្តុក','បំណុលអ្នកផ្គត់ផ្គង់'],p:'ផលិតផល',u:'ចំនួនក្នុងស្តុក',v:'តម្លៃស្តុក (ថ្លៃដើម)',low:'ស្តុកជិតអស់',out:'អស់ស្តុក',neg:'ស្តុកអវិជ្ជមាន',month:'ខែ',in:'ចំនួនចូល',qo:'ចំនួនចេញ',s:'ការលក់',disc:'បញ្ចុះតម្លៃ',gp:'ចំណេញដុល',ex:'ចំណាយ',net:'ចំណេញសុទ្ធ',brand:'ការលក់តាមម៉ាក',re:'ត្រូវបញ្ជាទិញបន្ថែម',code:'កូដ',name:'ផលិតផល',open:'ស្តុកដើម',stock:'ស្តុក',min:'អប្បបរមា',status:'ស្ថានភាព',val:'តម្លៃ',all:'ទាំងអស់',ok:'គ្រប់គ្រាន់',search:'ស្វែងរកកូដ ឈ្មោះ ឬអតិថិជន',date:'ថ្ងៃ',cust:'អតិថិជន',inv:'វិក័យប័ត្រ',qty:'ចំនួន',pay:'ការទូទាត់',ar:'ប្រាក់ជំពាក់សរុប',none:'មិនមានទិន្នន័យ',err:'មិនអាចអានឯកសារនេះបានទេ។ សូមជ្រើសរើសឯកសារស្តុក (.xlsx)។',more:'បង្ហាញ 200 ជួរដំបូង។ សូមស្វែងរកដើម្បីបង្រួម។'}};
 Object.assign(L.en,{sale:'Sale (stock out)',stockin:'Stock in',price:'Unit price ($)',add:'Add product',save:'Save',saved:'Saved',del:'Delete',sure:'Click again to delete',paid:'Mark paid',need:'Choose a product and enter a quantity above 0. Sales also need a price.',head:'Enter a date, and for a sale an invoice number and customer.',over:'Quantity is more than the stock on hand. Click Add product again to keep it.',nodb:'Saving is not available here. Check your login and database rules.',wait:'Connecting to the shared database…',fail:'Not saved. Check your connection, or ask the owner for edit access.',list:'Entered on the website',xl:'Copy sales into the Stock_Out sheet (select all, copy, paste at column A)'});
 Object.assign(L.km,{sale:'ការលក់ (ចេញស្តុក)',stockin:'ចូលស្តុក',price:'តម្លៃឯកតា ($)',add:'បន្ថែមផលិតផល',save:'រក្សាទុក',saved:'បានរក្សាទុក',del:'លុប',sure:'ចុចម្តងទៀតដើម្បីលុប',paid:'បានទូទាត់',need:'ជ្រើសរើសផលិតផល ហើយបញ្ចូលចំនួនលើសពី 0។ ការលក់ត្រូវមានតម្លៃផងដែរ។',head:'បញ្ចូលថ្ងៃ ហើយសម្រាប់ការលក់ ត្រូវមានលេខវិក័យប័ត្រ និងឈ្មោះអតិថិជន។',over:'ចំនួនលើសស្តុកដែលមាន។ ចុចបន្ថែមផលិតផលម្តងទៀតដើម្បីបន្ត។',nodb:'មិនអាចរក្សាទុកនៅទីនេះបានទេ។ សូមបើកទំព័រនេះលើ claude.ai ដោយចូលគណនី។',wait:'កំពុងភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យ…',fail:'មិនបានរក្សាទុក។ សូមពិនិត្យអ៊ីនធឺណិត ឬសុំសិទ្ធិកែប្រែពីម្ចាស់។',list:'បានបញ្ចូលតាមគេហទំព័រ',xl:'ចម្លងការលក់ទៅសន្លឹក Stock_Out (ជ្រើសទាំងអស់ ចម្លង ហើយបិទភ្ជាប់នៅជួរឈរ A)'});
 Object.assign(L.en,{exp:'Expense',cat:'Category',desc:'Description',amt:'Amount ($)',arn:'Receivable',year:'Year',cogs:'Cost of goods sold',margin:'Margin %',total:'Total',byp:'Profit by product',sys:'System stock',cnt:'Counted',diff:'Difference',dval:'Difference value',pbrand:'Brand',unit:'Unit',cost:'Cost price',sell:'Sell price',po:'Order quantity',pn:'Order quantities are not saved. Copy or note them before leaving the page.',pe:'Type an existing code to edit it, or a new code to add a product.',req:'Enter a code and a product name.'});
@@ -98,27 +98,28 @@ function form(){
  if(kind=='ar')return tabs+`<div class="form">${field('d',t.date,`type="date" value="${H.d}"`)}${field('inv',t.inv)}${field('cu',t.cust)}${field('what',t.name)}${field('a',t.amt,'type="number" min="0" step="any"')}</div>`+foot;
  return tabs+`
  <div class="form">${field('d',t.date,`type="date" value="${H.d}"`)}${field('inv',t.inv,`value="${esc(H.inv)}"`)}${sale?field('cu',t.cust,`value="${esc(H.cu)}"`)+`<label>${t.pay}<select id="pay">${['PAID','Credit7Day','Credit10Day'].map(v=>`<option ${v==H.pay?'selected':''}>${v}</option>`).join('')}</select></label>`:kind=='free'?field('cu',t.cust,`value="${esc(H.cu)}"`):''}</div>
- <div class="form"><label>${t.name}<select id="c"><option value=""></option>${M.prod.map(p=>`<option value="${esc(p.c)}">${esc(p.code)} | ${esc(p.name)} (${fmt(p.stock)})</option>`).join('')}</select></label>${field('lq',t.qty,'type="number" min="0" step="any"')}${sale?field('lp',t.price,'type="number" min="0" step="any"')+field('ld',t.disc+' ($)','type="number" min="0" step="any"'):''}</div>
+ <div class="form"><label>${t.name}<select id="c"><option value=""></option>${M.prod.map(p=>`<option value="${esc(p.c)}">${esc(p.code)} | ${esc(p.name)} (${fmt(p.stock)})</option>`).join('')}</select></label>${field('lq',t.qty,'type="number" min="0" step="any"')}${sale?field('lp',t.price,'type="number" min="0" step="any"')+field('ld',t.disc+' (%)','type="number" min="0" max="100" step="any"')+`<label>${t.disc} (USD)<input id="lu" readonly value="$0"></label>`:''}</div>
  <button id="add">${t.add}</button><div id="cart"></div>`+foot;
 }
 function cartDraw(){
  const t=L[lang];
- if($('#cart'))$('#cart').innerHTML=cart.length?table([[t.name],[t.qty,'n'],[t.s,'n'],[''],],cart.map((l,i)=>[esc(M.by[l.c]?.name||l.c),fmt(l.q),kind=='out'?usd(l.q*l.p-l.disc):'',`<button data-rm="${i}">${t.del}</button>`])):'';
+ if($('#cart'))$('#cart').innerHTML=cart.length?table([[t.name],[t.qty,'n'],[t.disc,'n'],[t.s,'n'],[''],],cart.map((l,i)=>[esc(M.by[l.c]?.name||l.c),fmt(l.q),kind=='out'?usd(l.disc):'',kind=='out'?usd(l.q*l.p-l.disc):'',`<button data-rm="${i}">${t.del}</button>`]).concat([[`<b>${t.total}</b>`,`<b>${fmt(sum(cart,l=>l.q))}</b>`,kind=='out'?`<b>${usd(sum(cart,l=>l.disc))}</b>`:'',kind=='out'?`<b>${usd(sum(cart,l=>l.q*l.p-l.disc))}</b>`:'','']])):'';
  $('#save').disabled=state!='ok'||((kind=='out'||kind=='in'||kind=='free')&&!cart.length);
  $('#msg').textContent=note?t[note]:state=='ok'?'':t[state];
 }
 function history(){
- const t=L[lang],list=E.filter(e=>e.type!='count'&&e.type!='arx').sort((a,b)=>S(b.d).localeCompare(S(a.d)));
+ const t=L[lang],list=E.filter(e=>e.type!='count'&&e.type!='arx'&&e.type!='ap').sort((a,b)=>S(b.d).localeCompare(S(a.d)));
  const tsv=list.filter(e=>e.type=='out').flatMap(e=>(e.lines||[]).map(l=>[e.d,M.by[l.c]?.code??l.c,M.by[l.c]?.name??'',l.q,l.p,l.q*l.p,l.disc,e.cu,e.inv,e.pay].map(v=>S(v).replace(/[\t\n\r]/g,' ').replace(/^[=+@]/,"'$&")).join('\t'))).join('\n');
  return `<h2>${t.list}</h2>`+table([[t.date],[t.inv],[t.cust],[t.name],['']],list.map(e=>[esc(e.d),esc(e.inv),esc(e.pay=='FREE'?`FREE: ${e.cu}`:{in:t.stockin,ex:t.exp,prod:t.name}[e.type]||e.cu),e.lines?e.lines.map(l=>`${esc(M.by[l.c]?.name||l.c)} × ${fmt(N(l.q))}`).join('<br>'):esc(e.row?`${e.del?'✕ '+t.del+': ':''}${e.row[0]} ${e.row[1]}`:`${e.cat||''} ${e.desc||e.what||''} ${usd(N(e.a))}`),`${/^Credit/.test(e.pay)?`<button data-paid="${esc(e.id)}">${t.paid}</button> `:''}<button data-del="${esc(e.id)}">${armed==e.id?t.sure:t.del}</button>`]))+(tsv?`<p>${t.xl}</p><textarea rows="5" readonly>${esc(tsv)}</textarea>`:'');
 }
+const discUsd=(q,p,pct)=>Math.round((q*p*pct+Number.EPSILON))/100;
 function addLine(){
- const c=$('#c').value,q=N($('#lq').value),p=N($('#lp')?.value),disc=N($('#ld')?.value),item=M.by[c];
- if(!item||!(q>0)||(kind=='out'&&(!(p>0)||disc<0))){note='need';return cartDraw()}
+ const c=$('#c').value,q=N($('#lq').value),p=N($('#lp')?.value),pct=N($('#ld')?.value),disc=discUsd(q,p,pct),item=M.by[c];
+ if(!item||!(q>0)||(kind=='out'&&(!(p>0)||pct<0||pct>100))){note='need';return cartDraw()}
  const key=c+q,held=sum(cart.filter(l=>l.c==c),l=>l.q);
  if(kind!='in'&&q+held>item.stock&&warned!=key){warned=key;note='over';return cartDraw()}
  cart.push({c,q,p,disc,cost:item.cost});warned=note='';
- for(const i of ['c','lq','lp','ld'])if($('#'+i))$('#'+i).value='';cartDraw();
+ for(const i of ['c','lq','lp','ld'])if($('#'+i))$('#'+i).value='';if($('#lu'))$('#lu').value='$0';cartDraw();
 }
 async function put(id,data){try{await db.collection('entries').doc(id).set(data);return true}catch(x){return false}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -148,6 +149,7 @@ function counted(){
  E.filter(e=>e.type=='count'&&e.d==month).forEach(e=>m[e.c]=e.q);return m;
 }
 function extra(t,o){
+ if(tab==12)return apList(t);
  if(tab==11){const km=lang=='km',all=M.inn.filter(x=>hit(x.c,M.by[x.c]?.name,x.inv,x.d)),mo=all.filter(x=>x.d.startsWith(month)),q=a=>sum(a,x=>x.q);
   const L1=km?'ខែនេះ':'This month',L2=km?'គ្រប់ពេល':'All time';
   const list=a=>table([[t.date],[t.code],[t.name],[t.inv],[t.qty,'n']],[...a].sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[esc(x.d),esc(M.by[x.c]?.code??x.c),esc(M.by[x.c]?.name||x.c),esc(x.inv),fmt(x.q)]));
@@ -192,7 +194,7 @@ function connect(){
  rt.ref('base').on('value',s=>{const v=s.val()||{};D={};for(const k in v)if(k!='name')D[k]=JSON.parse(v[k]);src=v.name||'-';month='';calc();draw()},bad);
  rt.ref('entries').on('value',s=>{state='ok';E=Object.entries(s.val()||{}).map(([id,d])=>({...d,id}));refresh()},bad);
 }
-function refresh(){calc();if(tab==4||tab==8){fill();if(tab==4)cartDraw();else{$('#ps').disabled=state!='ok';$('#pm').textContent=state=='ok'?'':L[lang][state]}}else{const a=document.activeElement;if(a?.id=='q')fill();else if(a?.tagName!='INPUT')draw()}}
+function refresh(){calc();if(tab==12)return fill();if(tab==4||tab==8){fill();if(tab==4)cartDraw();else{$('#ps').disabled=state!='ok';$('#pm').textContent=state=='ok'?'':L[lang][state]}}else{const a=document.activeElement;if(a?.id=='q')fill();else if(a?.tagName!='INPUT')draw()}}
 const table=(h,r)=>r.length?`<div class="wrap"><table><tr>${h.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map((v,i)=>`<td class="${h[i][1]||''}">${v}</td>`).join('')}</tr>`).join('')}</table></div>`:`<p class="mut">${L[lang].none}</p>`;
 const kpi=a=>`<div class="k">${a.map(([l,v,c,go])=>`<div ${go?`data-go="${go}" role="button" tabindex="0"`:''}><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('')}</div>`;
 const badge=(s,n)=>`<span class="${n<0||s=='out'?'bad':s=='low'?'warn':''}">${L[lang][s]}</span>`;
@@ -222,13 +224,13 @@ function body(){
  return kpi([[t.ar,usd(sum(r,x=>x.a))]])+'<br>'+table(cols,r.map(x=>[...base(x),btn(x,'pay',km?'ទទួលប្រាក់':'Payment')+btn(x,'edit',km?'កែប្រែ':'Edit')+btn(x,'del',t.del)]))
  +`<h2>${km?'បានទូទាត់ ឬបានលុប':'Paid or deleted'}</h2>`+table(cols,c.map(x=>[...base(x),(x.status=='paid'?(km?'បានទូទាត់ ':'Paid '):(km?'បានលុប ':'Deleted '))+btn(x,'undo',km?'ត្រឡប់វិញ':'Undo')]));
 }
-const ICON=['M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z','M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8','M4 20V10M10 20V4M16 20v-7M22 20H2','M3 6h18v13H3zM3 10h18M7 15h4','M12 5v14M5 12h14','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6','M3 17l6-6 4 4 8-8M15 7h6v6','M9 4h6v3H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6','M3 3h9l9 9-9 9-9-9zM8 8h.01','M3 4h3l3 12h10l2-8H7M10 20h.01M18 20h.01','M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C8 9 6 3 9 3s3 6 3 6 0-6 3-6 1 6-3 6','M12 3v12M7 10l5 5 5-5M4 16v5h16v-5'];
+const ICON=['M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z','M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8','M4 20V10M10 20V4M16 20v-7M22 20H2','M3 6h18v13H3zM3 10h18M7 15h4','M12 5v14M5 12h14','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6','M3 17l6-6 4 4 8-8M15 7h6v6','M9 4h6v3H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6','M3 3h9l9 9-9 9-9-9zM8 8h.01','M3 4h3l3 12h10l2-8H7M10 20h.01M18 20h.01','M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C8 9 6 3 9 3s3 6 3 6 0-6 3-6 1 6-3 6','M12 3v12M7 10l5 5 5-5M4 16v5h16v-5','M2 6h12v10H2zM14 10h4l4 4v2h-8M6 19h.01M18 19h.01'];
 const $=s=>document.querySelector(s);
 function draw(){
  const t=L[lang];document.documentElement.lang=lang;
  $('h1').textContent=t.title;$('#pt').textContent=t.tabs[tab];$('#load').textContent=t.load;$('#lang').textContent=t.other;$('#xp').textContent=lang=='km'?'នាំចេញជា Excel':'Export to Excel';$('#src').textContent=t.src+' '+src;
- $('#nav').innerHTML=[0,4,1,11,2,10,3,5,6,7,8,9].map(i=>`<button data-i="${i}" aria-pressed="${i==tab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[i]}"/></svg>${t.tabs[i]}</button>`).join('');
- $('#view').innerHTML=(tab==4?form():tab==8?prodForm():tab>0?`<div class="bar"><input id="q" placeholder="${t.search}" value="${esc(q)}">${tab==1?`<select id="st">${['','low','out','ok'].map(v=>`<option value="${v}" ${v==st?'selected':''}>${t[v||'all']}</option>`).join('')}</select>`:''}${tab==2?picker():''}</div><br>`:'')+'<div id="b"></div>';
+ $('#nav').innerHTML=[0,4,1,11,2,10,3,12,5,6,7,8,9].map(i=>`<button data-i="${i}" aria-pressed="${i==tab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[i]}"/></svg>${t.tabs[i]}</button>`).join('');
+ $('#view').innerHTML=(tab==4?form():tab==8?prodForm():tab==12?apForm():tab>0?`<div class="bar"><input id="q" placeholder="${t.search}" value="${esc(q)}">${tab==1?`<select id="st">${['','low','out','ok'].map(v=>`<option value="${v}" ${v==st?'selected':''}>${t[v||'all']}</option>`).join('')}</select>`:''}${tab==2?picker():''}</div><br>`:'')+'<div id="b"></div>';
  fill();if(tab==4)cartDraw();
 }
 function fill(){$('#b').innerHTML=body();const m=$('#m');if(m)m.onchange=()=>{month=m.value;draw()};const y=$('#y');if(y)y.onchange=()=>{year=y.value;fill()};const s=$('#st');if(s)s.onchange=()=>{st=s.value;fill()};const i=$('#q');if(i)i.oninput=()=>{q=i.value;fill()}}
@@ -252,6 +254,7 @@ function sheets(){
   Expenses:[['Date','Category','Description','Amount'],...M.ex.map(x=>[x.d,x.cat,x.desc,x.a])],
   Receivables:[['Date','Invoice','Customer','Product','Amount'],...M.ar.map(x=>[x.d,x.inv,x.cu,x.what,x.a])],
   Profit:[['Month','Sales','Cost of goods','Gross profit','Expenses','Net profit'],...months.map(m=>{const o=M.out.filter(x=>x.d.startsWith(m)),s=sum(o,x=>x.s),c=sum(o,x=>x.cost),e=sum(M.ex.filter(x=>x.d.startsWith(m)),x=>x.a);return[m,s,c,s-c,e,s-c-e]})]
+  ,Supplier_Payable:[['Date','Supplier','Invoice','Description','Due date','Amount','Paid','Balance','Status'],...E.filter(e=>e.type=='ap').map(e=>[e.d,e.sup,e.inv,e.what,e.due,N(e.a0),N(e.got),N(e.a),e.status])]
  };
 }
 function exportSetup(){
@@ -292,5 +295,42 @@ async function arAction(ev){
  }catch(e){alert(L[lang].fail)}
 }
 $('#view').addEventListener('click',arAction);
+function apForm(){
+ const t=L[lang],km=lang=='km',today=new Date().toLocaleDateString('en-CA');
+ const add=window.ADM?`<div class="form">${field('ad',t.date,`type="date" value="${today}"`)}${field('as',km?'អ្នកផ្គត់ផ្គង់':'Supplier')}${field('ai',t.inv)}${field('aw',t.desc)}${field('au',km?'ថ្ងៃផុតកំណត់':'Due date','type="date"')}${field('aa',t.amt,'type="number" min="0" step="any"')}</div><p class="bar"><button id="save" data-ap="add">${t.save}</button><span id="am"></span></p>`:'';
+ return add+`<p><input id="q" placeholder="${km?'ស្វែងរកអ្នកផ្គត់ផ្គង់ ឬវិក័យប័ត្រ':'Search supplier or invoice'}" value="${esc(q)}"></p>`;
+}
+function apList(t){
+ const km=lang=='km',today=new Date().toLocaleDateString('en-CA'),all=E.filter(e=>e.type=='ap'&&hit(e.sup,e.inv,e.what)).sort((a,b)=>S(a.due||'9').localeCompare(S(b.due||'9')));
+ const open=all.filter(e=>e.status=='open'),done=all.filter(e=>e.status!='open'),late=open.filter(e=>e.due&&e.due<today);
+ const btn=(e,act,n)=>window.ADM?`<button data-ap="${act}" data-key="${esc(e.id)}">${n}</button> `:'';
+ const cols=[[t.date],[km?'អ្នកផ្គត់ផ្គង់':'Supplier'],[t.inv],[t.desc],[km?'ថ្ងៃផុតកំណត់':'Due date'],[km?'បានបង់':'Paid','n'],[km?'នៅជំពាក់':'Balance','n'],['']];
+ const row=e=>[esc(e.d),esc(e.sup),esc(e.inv),esc(e.what),`<span class="${e.status=='open'&&e.due&&e.due<today?'bad':''}">${esc(e.due)}</span>`,usd(N(e.got)),usd(N(e.a))];
+ return kpi([[km?'ជំពាក់សរុប':'Total payable',usd(sum(open,e=>N(e.a)))],[km?'ហួសកំណត់':'Overdue',usd(sum(late,e=>N(e.a))),late.length?'bad':'']])+'<br>'
+ +table(cols,open.map(e=>[...row(e),btn(e,'pay',km?'បង់ប្រាក់':'Pay')+btn(e,'edit',km?'កែប្រែ':'Edit')+btn(e,'del',t.del)]))
+ +`<h2>${km?'បានទូទាត់':'Paid'}</h2>`+table(cols,done.map(e=>[...row(e),btn(e,'undo',km?'ត្រឡប់វិញ':'Undo')+btn(e,'del',t.del)]));
+}
+async function apAction(ev){
+ const b=ev.target.closest('[data-ap]');if(!b)return;
+ const act=b.dataset.ap,km=lang=='km',bad=()=>alert(km?'សូមពិនិត្យព័ត៌មានដែលបានបញ្ចូល':'Check the supplier name and amount.'),round=n=>Math.round(n*100)/100;
+ const num=v=>v==null?null:Number(String(v).replace(/[$,\s]/g,''));
+ try{
+  if(act=='add'){const v=i=>$('#'+i).value.trim(),a=round(N(v('aa')));
+   if(!v('ad')||!v('as')||!(a>0))return bad();
+   b.disabled=true;
+   try{await rt.ref('entries/ap_'+uid()).set({type:'ap',d:v('ad'),sup:v('as'),inv:v('ai'),what:v('aw'),due:v('au'),a0:a,a,got:0,status:'open'})}finally{b.disabled=false}
+   for(const i of ['as','ai','aw','au','aa'])$('#'+i).value='';$('#am').textContent=L[lang].saved;return}
+  const e=E.find(x=>x.id==b.dataset.key);if(!e)return;const ref=rt.ref('entries/'+e.id);
+  if(act=='del'){if(confirm((km?'លុប ':'Delete ')+e.sup+' '+usd(N(e.a0))+'?'))await ref.remove();return}
+  if(act=='undo')return await ref.update({a:e.a0,got:0,status:'open'});
+  if(act=='pay'){const n=num(prompt((km?'ចំនួនប្រាក់បង់ ($)':'Amount paid ($)')+' — '+e.sup,e.a));if(n==null)return;
+   if(!(n>0)||n>round(e.a))return bad();const left=round(e.a-n);return await ref.update({a:left,got:round(N(e.got)+n),status:left>0?'open':'paid'})}
+  const sup=prompt(km?'អ្នកផ្គត់ផ្គង់':'Supplier',e.sup);if(sup==null)return;
+  const n=num(prompt(km?'នៅជំពាក់ ($)':'Balance owed ($)',e.a));if(n==null)return;
+  if(!sup.trim()||!(n>0))return bad();await ref.update({sup:sup.trim(),a:round(n),a0:round(n+N(e.got))});
+ }catch(x){alert(L[lang].fail)}
+}
+$('#view').addEventListener('click',apAction);
+$('#view').addEventListener('input',e=>{if(['lq','lp','ld'].includes(e.target.id)&&$('#lu'))$('#lu').value=usd(discUsd(N($('#lq').value),N($('#lp').value),N($('#ld').value)))});
 wire();calc();draw();
 </script></body></html>
